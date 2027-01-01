@@ -1,0 +1,59 @@
+{
+  "worlds": [
+    {
+      "world": 0,
+      "enemies": 2,
+      "hazards": 3,
+      "boss": false
+    },
+    {
+      "world": 1,
+      "enemies": 3,
+      "hazards": 3,
+      "boss": false
+    },
+    {
+      "world": 2,
+      "enemies": 3,
+      "hazards": 4,
+      "boss": false
+    },
+    {
+      "world": 3,
+      "enemies": 3,
+      "hazards": 4,
+      "boss": false
+    },
+    {
+      "world": 4,
+      "enemies": 3,
+      "hazards": 4,
+      "boss": false
+    },
+    {
+      "world": 5,
+      "enemies": 4,
+      "hazards": 5,
+      "boss": false
+    },
+    {
+      "world": 6,
+      "enemies": 4,
+      "hazards": 5,
+      "boss": false
+    },
+    {
+      "world": 7,
+      "enemies": 4,
+      "hazards": 5,
+      "boss": true
+    }
+  ],
+  "checks": [
+    "PlayStation launches, actual collision cover, enemies and hazards present; final fragment locked; atlas loaded",
+    "PlayStation focus + trigger damages sentinel",
+    "Xbox hotplug, pause, resume",
+    "Mobile Pulse and Focus controls visible"
+  ],
+  "errors": []
+}

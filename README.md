@@ -1,5 +1,5 @@
 # Cosmic Odyssey: Beyond the Spectrum
-PenGame Publishing · WebXR campaign prototype v0.2.0
+PenGame Publishing · WebXR campaign prototype v0.3.0
 
 Astronaut Carl Reed and the Cosmic Colorists search for the missing Celestial Palette in an eight-world adventure inspired by Cosmic Coloring: A Space Coloring Odyssey.
 
@@ -48,3 +48,6 @@ The controller test is simulated; browser and hardware mapping compatibility dep
 
 ## Current scope
 This is a larger playable campaign prototype. Flight, driveable rover, advanced puzzles, AR book tracking, multiplayer and cinematic character/NPC asset production remain planned; Mars rover and station props are visual only. The repository is named CosmicOdyssey. GitHub Pages is configured to use GitHub Actions; verify the deployment workflow and public URL after pushing.
+
+## Story cinematics (v0.3.0)
+Three original, silent motion-art MP4 sequences: opening story (14 seconds), destination briefing (5 seconds), and campaign finale (9 seconds). The destination briefing supplies the actual next mission name and objective in the interface. Play the opening from the title screen; Launch Expedition enters gameplay directly without waiting on video. Pause or skip with touch, mouse, keyboard, or a supported gamepad; Circle/B or Options/Menu skips. Cinematics can be disabled in Settings and are bypassed in immersive XR for comfort. Video failures never prevent progression (Skip remains available). Videos use previously produced original PenGame concept art, animated camera crops and captions, not captured gameplay or full character animation.

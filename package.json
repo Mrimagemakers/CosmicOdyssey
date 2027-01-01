@@ -1,6 +1,6 @@
 {
   "name": "cosmicodyssey",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "PenGame Publishing — Cosmic Odyssey eight-world WebXR campaign prototype",
   "main": "index.js",
   "directories": {

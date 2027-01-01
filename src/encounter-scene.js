@@ -6,7 +6,7 @@ const color=(c,metalness=.65,roughness=.34,emissive=0,emissiveIntensity=0)=>new 
 function mesh(parent,g,m,x=0,y=0,z=0,shadow=false){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=shadow;parent.add(o);return o}
 function box(parent,w,h,d,m,x=0,y=0,z=0,shadow=false){return mesh(parent,new THREE.BoxGeometry(w,h,d),m,x,y,z,shadow)}
 function ring(parent,r,t,m,y=0){const o=mesh(parent,new THREE.TorusGeometry(r,t,8,40),m,0,y,0);o.rotation.x=-Math.PI/2;return o}
-export function createEncounterScene({parent,height,index,state,quality,blockers,valid,player,onChange,onNotice,onDamage,onRecover,modifyDamage=n=>n}){
+export function createEncounterScene({parent,height,index,state,quality,blockers,valid,player,onChange,onNotice,onDamage,onRecover,modifyDamage=n=>n,playerHitHeight=()=>1.05}){
  const p=missions[index],root=new THREE.Group();parent.add(root);const enemies=[],hazards=[],covers=[],bolts=[];let time=0,immune=1.8,hitFlash=0;
  const shell=color(0x637885,.82,.31),dark=color(0x152330,.77,.36),trim=color(0xb4b9b0,.7,.34),glow=color(p.color,.35,.24,p.color,2.4),cyan=color(0x3bc7d3,.4,.25,0x3bc7d3,2.3),danger=color(0xff5934,.3,.32,0xff5934,1.9);
  const sharedAnchor=new THREE.SphereGeometry(1,12,8),invisible=new THREE.MeshBasicMaterial({visible:false});
@@ -78,7 +78,7 @@ export function createEncounterScene({parent,height,index,state,quality,blockers
  function updateRelay(){relayLamp.material=state.relay?cyan:guardsCleared(state)?glow:danger}
  function fire(e){
   const b=bolts.find(b=>b.life<=0);if(!b)return;
-  b.mesh.position.copy(e.g.position);b.mesh.visible=true;D.set(player.x,player.y+1.05,player.z).sub(b.mesh.position).normalize();b.v.copy(D).multiplyScalar(e.boss?9:7.5);b.life=4;b.damage=p.damage+(e.boss?5:0);
+  b.mesh.position.copy(e.g.position);b.mesh.visible=true;D.set(player.x,player.y+playerHitHeight(),player.z).sub(b.mesh.position).normalize();b.v.copy(D).multiplyScalar(e.boss?9:7.5);b.life=4;b.damage=p.damage+(e.boss?5:0);
  }
  function damage(n,label){if(immune>0)return;n=modifyDamage(n);if(n<=0)return;immune=.85;hitFlash=.3;const down=takeDamage(state,n);if(down){recover(state);player.set(0,height(0,3),3);immune=4;for(const b of bolts){b.life=0;b.mesh.visible=false}onRecover();onNotice('Checkpoint restored · shield recharged')}else{onDamage();onNotice(label+' · shield −'+n)}onChange()}
  function hit(e,amount=1){
@@ -99,11 +99,11 @@ export function createEncounterScene({parent,height,index,state,quality,blockers
    if(dist<19&&e.cooldown<.65&&e.cooldown>0)e.eye.scale.setScalar(1.25+Math.sin(time*25)*.2);
    if(e.cooldown<=0){if(dist<19)fire(e);e.cooldown=p.rate+(e.boss?(e.hp<=e.max/2?-1.7:-.7):e.role==='skirmisher'?-.7:e.role==='bulwark'?.55:0)+e.id*.13}
   }
-  for(const b of bolts){if(b.life<=0)continue;b.life-=dt;b.mesh.position.addScaledVector(b.v,dt);V.set(player.x,player.y+1.05,player.z);if(b.mesh.position.distanceToSquared(V)<.62){damage(b.damage,'Sentinel hit');b.life=0}
+  for(const b of bolts){if(b.life<=0)continue;b.life-=dt;b.mesh.position.addScaledVector(b.v,dt);V.set(player.x,player.y+playerHitHeight(),player.z);if(b.mesh.position.distanceToSquared(V)<.62){damage(b.damage,'Sentinel hit');b.life=0}
    if(blockers.some(c=>c.cover&&Math.hypot(b.mesh.position.x-c.x,b.mesh.position.z-c.z)<c.r*.92&&b.mesh.position.y<height(c.x,c.z)+1.35))b.life=0;
    if(b.life<=0)b.mesh.visible=false;
   }
-  for(const h of hazards){h.phase=hazardPhase(time,p.period,h.offset);const warning=h.phase==='warning',active=h.phase==='active';h.ground.material.opacity=active?.65:warning?.30+.18*Math.sin(time*18):.09;h.flare.material.opacity=active?.24:warning?.07:0;h.effects.visible=active;h.effects.rotation.y=time*.5;h.effects.position.y=.18*Math.sin(time*4);h.inner.rotation.z+=dt*.65;h.outer.scale.setScalar(active?1+.025*Math.sin(time*20):1);if(active&&Math.hypot(player.x-h.x,player.z-h.z)<h.r)damage(p.damage,p.hazard)}
+  for(const h of hazards){h.phase=hazardPhase(time,p.period,h.offset);const warning=h.phase==='warning',active=h.phase==='active';h.ground.material.opacity=active?.65:warning?.30+.18*Math.sin(time*18):.09;h.flare.material.opacity=active?.24:warning?.07:0;h.effects.visible=active;h.effects.rotation.y=time*.5;h.effects.position.y=.18*Math.sin(time*4);h.inner.rotation.z+=dt*.65;h.outer.scale.setScalar(active?1+.025*Math.sin(time*20):1);if(active&&player.y-height(player.x,player.z)<.70&&Math.hypot(player.x-h.x,player.z-h.z)<h.r)damage(p.damage,p.hazard)}
   relayLamp.rotation.y+=dt*.9;updateRelay();
  }
  const anchorList=()=>[...enemies.filter(e=>e.alive).map(e=>e.aim),...(!state.relay?[relayAim]:[])];

@@ -1,5 +1,5 @@
 # Cosmic Odyssey: Beyond the Spectrum
-PenGame Publishing · WebXR campaign prototype v0.6.0
+PenGame Publishing · WebXR campaign prototype v0.7.0
 
 Astronaut Carl Reed and the Cosmic Colorists search for the missing Celestial Palette in an eight-world adventure inspired by Cosmic Coloring: A Space Coloring Odyssey.
 
@@ -75,3 +75,9 @@ Three original, silent motion-art MP4 sequences: opening story (14 seconds), des
 - Sentry, skirmisher, bulwark and final warden behavior (speed, staying distance, health, firing cadence); warden becomes more aggressive below half health. Existing eight missions, crystal placement, skills and checkpoint progression preserved.
 - Habitat architecture rebuilt with taller walls, modular inset window and airlock systems, corner structures, raised foundations, rooftop plant, vents, lighting and antennas. Original planet-specific industrial towers, biodomes and monumental gates added off the central combat lanes where placement permits. New native 1024/2048 procedural panel raster with seams, wear and rivets plus bump mapping, instanced geometry; ship and rover mechanical details upgraded. Not photogrammetry or licensed AAA meshes.
 - Single-player campaign; networked cooperative missions, raids and PvP are not implemented. `npm run test:arsenal` tests weapon/ability rules. 
+
+## v0.7 — Suit traversal
+- Jump and airborne second boost, with distinct gravity across all eight worlds; land naturally on terrain and low combat cover. Buildings and large props remain solid. Dash has a 1.35-second cooldown and no invulnerability; crouch lowers the viewpoint and projectile target height. Ground hazards do not hit players while their feet are sufficiently above the terrain.
+- Keyboard: Space jump/boost, Shift sprint, C toggle crouch, V directional dash. Xbox A jump/boost, B dash, L3 or LB sprint, R3 crouch, RT fire, Menu pause; PlayStation Cross jump/boost, Circle dash, L3 or L1 sprint, R3 crouch, R2 fire, Options pause. Confirm/back continue to operate normally in menus. Mobile: direction pad + Jump/Boost, Dash, Crouch and hold Run.
+- XR: teleport and smooth movement, snap or smooth turning, adjustable smooth movement speed. Optional small single jump via right primary face button (A on Quest) when smooth movement and XR Jump are enabled. Double boost, fast dash and crouch camera shifts remain flat-screen only; physical crouching in XR is still natural headset tracking. Physical XR controller and comfort testing outstanding.
+- `npm run test:movement` covers jump, boost, landing, sprint, crouch, dash, collision and traversal. Movement is reset at respawn and mission transitions; existing campaign saves and upgrades remain.

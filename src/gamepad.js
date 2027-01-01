@@ -13,7 +13,7 @@ export function radial(x=0,y=0,deadzone=.18){
  const scale=Math.min(1,(mag-deadzone)/(1-deadzone))/mag;
  return [x*scale,y*scale];
 }
-export const BUTTONS={confirm:0,back:1,reload:2,skills:3,ability:6,focus:5,restore:7,sprint:4,menu:9,up:12,down:13,left:14,right:15};
+export const BUTTONS={confirm:0,back:1,reload:2,skills:3,ability:6,focus:5,restore:7,sprint:4,menu:9,sprintStick:10,crouch:11,up:12,down:13,left:14,right:15};
 export function readPad(pads,previousIndex=null,deadzone=.18){
  const connected=Array.from(pads||[]).filter(p=>p?.connected!==false&&p&&p.mapping==='standard');
  const p=connected.find(p=>p.index===previousIndex)||connected[0];

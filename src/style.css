@@ -29,3 +29,9 @@
 @media(max-width:700px){#weaponHUD{width:140px;right:9px;bottom:116px;padding:5px;font-size:10px}#openArsenal{font-size:9px;padding:5px}#ammoValue{float:none}.utility-actions button{font-size:9px;padding:6px 4px}.utility-actions{gap:3px}#touchActions{gap:5px}}
 @media(max-width:700px) and (min-height:561px){#weaponHUD{bottom:334px}#touchActions{bottom:221px}}
 @media(max-width:700px) and (max-height:560px){#weaponHUD{bottom:145px;width:125px}#touchActions{bottom:12px}}
+/* Suit locomotion: compact, touch-friendly actions, no camera shake. */
+#movementHUD{position:absolute;bottom:86px;right:22px;width:240px;background:#071521e9;border:1px solid #6da2b755;border-radius:8px;padding:5px 9px;display:flex;align-items:center;gap:8px;font-size:10px;color:#bddade;pointer-events:none}#movementState{font-weight:800;color:#9fefff;min-width:54px}.dash-track{height:4px;border-radius:4px;overflow:hidden;background:#294756;flex:1}#dashMeter{background:#68e4bc;width:100%;height:100%}.movement-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;width:100%}#movePad .movement-tools button{font-size:10px;width:auto;height:30px;padding:2px 6px;min-width:55px}#movePad .movement-tools button[aria-pressed=true]{background:#31596a;border-color:#92e8ef}#movePad .movement-tools button:disabled{opacity:.45}
+@media(max-width:700px) and (min-height:561px){#movementHUD{right:9px;bottom:311px;width:140px;padding:4px;font-size:9px}#movePad{bottom:218px}.movement-tools{width:135px}}
+@media(max-width:700px) and (max-height:560px){#movementHUD{right:9px;bottom:122px;width:125px;padding:3px;font-size:8px;gap:4px}#movePad{bottom:12px}.movement-tools{width:112px}#movePad .movement-tools button{height:25px;min-width:52px;font-size:9px}}
+@media(max-width:700px) and (min-height:561px){#movementHUD{right:auto;left:13px;bottom:378px;width:135px}}
+@media(max-width:700px) and (max-height:560px){#movementHUD{right:auto;left:calc(50% - 65px);bottom:146px;width:112px}}

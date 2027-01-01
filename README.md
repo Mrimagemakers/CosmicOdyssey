@@ -1,0 +1,50 @@
+# Cosmic Odyssey: Beyond the Spectrum
+PenGame Publishing · WebXR campaign prototype v0.2.0
+
+Astronaut Carl Reed and the Cosmic Colorists search for the missing Celestial Palette in an eight-world adventure inspired by Cosmic Coloring: A Space Coloring Odyssey.
+
+## Play locally
+The prebuilt static game is in dist/. Serve this folder through HTTPS (or localhost for development).
+```sh
+npm ci
+npm run build
+npm run preview -- --port 4173
+```
+An alternative static preview is `python3 -m http.server 4173 -d dist`; open the local address, not file://. The immersive WebXR session requires a secure context and a compatible headset/browser. On non-XR devices, the browser version is playable without switching to VR.
+
+## GitHub Pages
+The repository includes .github/workflows/pages.yml, which builds the game and deploys the dist/ folder from main. In GitHub Settings > Pages, set Source to GitHub Actions. Push to main or run the workflow manually. After the repository is named and the deployment succeeds, use the Pages URL displayed by GitHub. The workflow is prepared, not evidence of a live deployment.
+
+## Controls
+Connect a controller by Bluetooth or USB to your device, then press any button in the focused game tab. Browsers expose supported controllers through the standard Gamepad API. Xbox and PlayStation families are recognized from device IDs; unsupported nonstandard maps are not guessed.
+
+| Action | Xbox | PlayStation | Keyboard / mouse / touch |
+|---|---|---|---|
+| Move | Left stick / D-pad | Left stick / D-pad | WASD / arrows / touch directions |
+| Look | Right stick | Right stick | Drag mouse / swipe |
+| Restore | A or RT | Cross or R2 | E / click crystal / Restore |
+| Target assist | RB | R1 | F / Focus button |
+| Sprint | LB | L1 | Shift |
+| Pause / back | Menu or B | Options or Circle | Escape / Pause |
+| Menu navigation | D-pad or left stick, A | D-pad or left stick, Cross | Click / Tab / Enter |
+
+Settings provide adjustable deadzone, controller-look sensitivity, invert-Y, effects, graphics quality, XR smooth locomotion/teleport and snap/smooth turning. Haptic restoration feedback is attempted only if the connected browser exposes a supported vibration actuator.
+
+For WebXR motion controllers, aim your ray at a crystal and select; if teleport mode is enabled, select terrain to teleport. In smooth mode move on the left stick and turn on the right. The in-world XR HUD shows progress. Choose a mission before starting a VR session; exit VR to navigate the full HTML mission-control interface. External Xbox/PlayStation support is aimed at the flat-screen mode; XR tracking uses native motion controllers.
+
+## Eight missions
+Lunar Outpost, Verdantia, Prismora, Crimson Mars, Glaciera, Solara Prime, Nebula Drift and The Void. Each world has five color-restoration fragments. Restore all five to unlock the next destination. Mission Control allows revisiting unlocked destinations. LocalStorage preserves current mission and unlocks; save state remains browser/device-specific. Launch starts the first world, Continue resumes, and unlocked destinations are retained. The first three original mission IDs are kept for compatibility with earlier saves.
+
+## Graphics and assets
+Three.js WebGL2, ACES Filmic, sRGB, procedural image-based lighting, shadow maps, PBR standard/physical materials, procedural textures, terrain, instanced rocks, localized color restoration, scanner energy, adjustable quality with adaptive pixel ratio and XR foveation. All in-game models are procedural. Prior concept images are included as promotional/reference assets, not screenshots. No new paid third-party assets or music were integrated. Premade 3D character models, photogrammetry and rigged animation remain a production pass. No public open-source license is granted on PenGame branding and original game content; dependency licenses are in licenses/.
+
+## Quality assurance
+```sh
+npm run test:input
+# With the prepared dist/ served at localhost:4173:
+npm run test:campaign
+```
+The controller test is simulated; browser and hardware mapping compatibility depends on OS, browser and input hardware. Screenshots and reports in tests/ document the rendered prototype. Consumer VR, physical Xbox/PlayStation controllers, iOS/Android browsers, and thermal/frame-timing validation on Quest remain physical-device tasks. Smart glasses require a compatible browser/input mode and have not been certified.
+
+## Current scope
+This is a larger playable campaign prototype. Flight, driveable rover, advanced puzzles, AR book tracking, multiplayer and cinematic character/NPC asset production remain planned; Mars rover and station props are visual only. The repository rename and hosted deployment require authenticated GitHub settings access.

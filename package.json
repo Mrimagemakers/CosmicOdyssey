@@ -1,7 +1,7 @@
 {
   "name": "cosmicodyssey",
-  "version": "0.5.0",
-  "description": "PenGame Publishing \u2014 Cosmic Odyssey eight-world WebXR campaign prototype",
+  "version": "0.6.0",
+  "description": "PenGame Publishing — Cosmic Odyssey eight-world WebXR campaign prototype",
   "main": "index.js",
   "directories": {
     "test": "tests"
@@ -10,11 +10,12 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build --base=./",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "npm run test:input && npm run test:encounter && npm run test:progression && npm run test:campaign",
+    "test": "npm run test:input && npm run test:encounter && npm run test:progression && npm run test:arsenal && npm run test:campaign",
     "test:input": "node tests/gamepad-unit.mjs",
     "test:campaign": "node tests/campaign.mjs",
     "test:encounter": "node tests/encounter-unit.mjs",
-    "test:progression": "node tests/progression-unit.mjs"
+    "test:progression": "node tests/progression-unit.mjs",
+    "test:arsenal": "node tests/arsenal-unit.mjs"
   },
   "keywords": [],
   "author": "",

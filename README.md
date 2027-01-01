@@ -1,5 +1,5 @@
 # Cosmic Odyssey: Beyond the Spectrum
-PenGame Publishing · WebXR campaign prototype v0.5.0
+PenGame Publishing · WebXR campaign prototype v0.6.0
 
 Astronaut Carl Reed and the Cosmic Colorists search for the missing Celestial Palette in an eight-world adventure inspired by Cosmic Coloring: A Space Coloring Odyssey.
 
@@ -67,3 +67,11 @@ Three original, silent motion-art MP4 sequences: opening story (14 seconds), des
 - Four permanent three-rank skills: Pulse Mastery, Adaptive Armor, Spectrum Scanner, and Suit Mobility (flat-screen movement only for VR comfort). Open the Skills menu with K, Xbox Y, PlayStation Triangle, or the Skills button on the game HUD, pause or title screen. Immersive VR players earn and use skills during play but must exit immersive mode to spend points.
 - Progression and mission pickups are stored in browser-local saves; there is no cloud sync. Existing checkpoints can earn XP for recorded achievements.
 - Run `npm run test:progression` for deterministic layout, safe placement, XP, skill, power-up and persistence checks.
+
+## v0.6 — Expedition arsenal and architectural detail
+- Original four-weapon arsenal: Ion Carbine (starter), Fracture Lance (300 XP), Cascade Repeater (800 XP), Helix Disruptor (1800 XP). Distinct damage, range, firing rate, magazine and recharge times. Earned by expedition XP, no microtransactions or random loot purchases. Pulse ammo is unlimited across recharges.
+- Three equipable spectrum modules: Chromatic Flare (area damage, starter), Aegis Bloom (shield recharge and barrier, 500 XP), Temporal Lattice (slow time and overcharge, 1000 XP). Charge by landing hits (+12), disabling a sentinel (+15), restoring a fragment (+22), and picking up a power-up (+10); activate at 100%. Charge and equipment persist locally.
+- Keyboard R reload, Q ability, L arsenal, hold E to fire; Xbox X / LT or PlayStation Square / L2; hold RT/R2 for sustained fire. Touch Reload, Ability and weapon HUD arsenal; XR right squeeze reload, left squeeze ability; choose equipment outside immersive mode. Hardware XR gesture validation is still needed.
+- Sentry, skirmisher, bulwark and final warden behavior (speed, staying distance, health, firing cadence); warden becomes more aggressive below half health. Existing eight missions, crystal placement, skills and checkpoint progression preserved.
+- Habitat architecture rebuilt with taller walls, modular inset window and airlock systems, corner structures, raised foundations, rooftop plant, vents, lighting and antennas. Original planet-specific industrial towers, biodomes and monumental gates added off the central combat lanes where placement permits. New native 1024/2048 procedural panel raster with seams, wear and rivets plus bump mapping, instanced geometry; ship and rover mechanical details upgraded. Not photogrammetry or licensed AAA meshes.
+- Single-player campaign; networked cooperative missions, raids and PvP are not implemented. `npm run test:arsenal` tests weapon/ability rules. 

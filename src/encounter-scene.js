@@ -39,7 +39,7 @@ export function createEncounterScene({parent,height,index,state,quality,blockers
  // Hovering mechanized guardians: segmented shell, rotating stabilizers, paired emitters, bright sensor core.
  const spawn=[[-4,-5],[4,-7],[-8,-13],[8,-15]];
  for(let i=0;i<p.count;i++){
-  const [x,z]=spawn[i],boss=index===7&&i===p.count-1,max=p.hp+(boss?4:0),g=new THREE.Group();g.position.set(x,height(x,z)+2,z);root.add(g);const scale=boss?1.75:index>3?1.14:1;g.scale.setScalar(scale);
+  const [x,z]=spawn[i],boss=index===7&&i===p.count-1,role=boss?'warden':i%3===1?'skirmisher':i%3===2?'bulwark':'sentry',max=p.hp+(boss?4:role==='bulwark'?2:0),g=new THREE.Group();g.position.set(x,height(x,z)+2,z);root.add(g);const scale=boss?1.75:index>3?1.14:1;g.scale.setScalar(scale*(role==='bulwark'?1.22:role==='skirmisher'?.84:1));
   const core=mesh(g,new THREE.SphereGeometry(.57,24,14),dark,0,0,0,true);
   const armor=mesh(g,new THREE.SphereGeometry(.63,24,12,0,Math.PI*2,0,Math.PI*.43),shell,0,.04,0,true);
   const cap=mesh(g,new THREE.SphereGeometry(.43,20,10),trim,0,.1,0,true);cap.scale.set(1,.76,1);
@@ -61,7 +61,7 @@ export function createEncounterScene({parent,height,index,state,quality,blockers
   else if(index===7){for(let k=0;k<(boss?3:2);k++){const orb=ring(g,.92+k*.16,.027,glow,.0);orb.rotation.set(k*.9+.5,k*.6,.3)}if(boss){mesh(g,new THREE.OctahedronGeometry(.48),glow,0,.73,0)}}
   const aim=mesh(g,sharedAnchor,invisible,0,0,0);aim.scale.setScalar(.97);const bar=new THREE.Group();bar.position.set(0,.99,0);g.add(bar);
   const barBg=box(bar,1.05,.075,.035,dark),barFill=box(bar,1.03,.055,.045,glow);
-  const e={id:i,name:boss?'VOID WARDEN · BOSS':p.enemy,max,hp:max,baseX:x,baseZ:z,g,aim,rotor,eye,bar,barFill,cooldown:1.3+i*.85,warning:0,flash:0,boss,alive:!state.defeated.includes(i)};
+  const e={id:i,name:boss?'VOID WARDEN · BOSS':p.enemy+' · '+role,role,max,hp:max,baseX:x,baseZ:z,g,aim,rotor,eye,bar,barFill,cooldown:1.3+i*.85,warning:0,flash:0,boss,alive:!state.defeated.includes(i)};
   aim.userData.combat=e;g.visible=e.alive;enemies.push(e);
  }
  // Mission relay is physical, not a menu; all guards must be down before it activates.
@@ -91,13 +91,13 @@ export function createEncounterScene({parent,height,index,state,quality,blockers
   time+=dt;immune=Math.max(0,immune-dt);hitFlash=Math.max(0,hitFlash-dt);
   for(const e of enemies){if(!e.alive)continue;const g=e.g,dx=player.x-g.position.x,dz=player.z-g.position.z,dist=Math.hypot(dx,dz),angle=time*.65+e.id*1.8;
    let tx=e.baseX+Math.sin(angle)*1.8,tz=e.baseZ+Math.cos(angle)*1.6;
-   if(dist<18&&dist>6){tx=player.x+Math.sin(angle)*3;tz=player.z+Math.cos(angle)*3}
-   D.set(tx-g.position.x,0,tz-g.position.z);if(D.length()>.1){D.normalize().multiplyScalar(p.speed*dt*(e.boss?.75:1));const x=g.position.x+D.x,z=g.position.z+D.z;if(valid(x,z)){g.position.x=x;g.position.z=z}}
+   if(dist<22&&dist>(e.role==='skirmisher'?3.8:7)){tx=player.x+Math.sin(angle)*(e.role==='skirmisher'?5:3);tz=player.z+Math.cos(angle)*3}if(e.role==='sentry'&&dist<5){tx=g.position.x-dx;tz=g.position.z-dz}
+   D.set(tx-g.position.x,0,tz-g.position.z);if(D.length()>.1){D.normalize().multiplyScalar(p.speed*dt*(e.boss?.75:e.role==='skirmisher'?1.55:e.role==='bulwark'?.62:1));const x=g.position.x+D.x,z=g.position.z+D.z;if(valid(x,z)){g.position.x=x;g.position.z=z}}
    g.position.y=height(g.position.x,g.position.z)+1.85+Math.sin(time*3+e.id)*.15+(e.boss?.45:0);
    g.rotation.y=Math.atan2(dx,dz);e.rotor.rotation.z+=dt*2.4;e.bar.rotation.y=0;
    e.flash=Math.max(0,e.flash-dt);e.eye.scale.setScalar(e.flash>0?1.4:1);e.cooldown-=dt;
    if(dist<19&&e.cooldown<.65&&e.cooldown>0)e.eye.scale.setScalar(1.25+Math.sin(time*25)*.2);
-   if(e.cooldown<=0){if(dist<19)fire(e);e.cooldown=p.rate+(e.boss?-.7:0)+e.id*.13}
+   if(e.cooldown<=0){if(dist<19)fire(e);e.cooldown=p.rate+(e.boss?(e.hp<=e.max/2?-1.7:-.7):e.role==='skirmisher'?-.7:e.role==='bulwark'?.55:0)+e.id*.13}
   }
   for(const b of bolts){if(b.life<=0)continue;b.life-=dt;b.mesh.position.addScaledVector(b.v,dt);V.set(player.x,player.y+1.05,player.z);if(b.mesh.position.distanceToSquared(V)<.62){damage(b.damage,'Sentinel hit');b.life=0}
    if(blockers.some(c=>c.cover&&Math.hypot(b.mesh.position.x-c.x,b.mesh.position.z-c.z)<c.r*.92&&b.mesh.position.y<height(c.x,c.z)+1.35))b.life=0;
@@ -108,7 +108,8 @@ export function createEncounterScene({parent,height,index,state,quality,blockers
  }
  const anchorList=()=>[...enemies.filter(e=>e.alive).map(e=>e.aim),...(!state.relay?[relayAim]:[])];
  const candidates=()=>[...enemies.filter(e=>e.alive).map(e=>({obj:e.aim,name:e.name,type:'enemy',hp:e.hp})),...(guardsCleared(state)&&!state.relay?[{obj:relayAim,name:p.relay,type:'relay'}]:[])];
- const status=()=>({enemies:enemies.map(e=>({id:e.id,hp:e.hp,max:e.max,alive:e.alive,x:e.g.position.x,z:e.g.position.z,boss:e.boss})),hazards:hazards.map(h=>({x:h.x,z:h.z,r:h.r,phase:h.phase})),covers:coverData.length,relay:state.relay,relayPosition:{x:rx,z:rz},shots:bolts.filter(b=>b.life>0).length});
+ const status=()=>({enemies:enemies.map(e=>({id:e.id,hp:e.hp,max:e.max,alive:e.alive,x:e.g.position.x,z:e.g.position.z,boss:e.boss,role:e.role})),hazards:hazards.map(h=>({x:h.x,z:h.z,r:h.r,phase:h.phase})),covers:coverData.length,relay:state.relay,relayPosition:{x:rx,z:rz},shots:bolts.filter(b=>b.life>0).length});
  function applyIndustrial(t){shell.map=t;shell.bumpMap=t;shell.bumpScale=.025;shell.color.set(0xb4c1c6);shell.needsUpdate=true;dark.bumpMap=t;dark.bumpScale=.02;dark.needsUpdate=true;trim.bumpMap=t;trim.bumpScale=.018;trim.needsUpdate=true}
- return {tick,hit,activate,anchors:anchorList,candidates,covers,relay,status,root,applyIndustrial};
+ function shockwave(pos,radius,amount){for(const e of enemies)if(e.alive&&Math.hypot(pos.x-e.g.position.x,pos.z-e.g.position.z)<=radius)hit(e,amount)}
+ return {tick,hit,shockwave,activate,anchors:anchorList,candidates,covers,relay,status,root,applyIndustrial};
 }

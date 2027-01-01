@@ -47,4 +47,4 @@ npm run test:campaign
 The controller test is simulated; browser and hardware mapping compatibility depends on OS, browser and input hardware. Screenshots and reports in tests/ document the rendered prototype. Consumer VR, physical Xbox/PlayStation controllers, iOS/Android browsers, and thermal/frame-timing validation on Quest remain physical-device tasks. Smart glasses require a compatible browser/input mode and have not been certified.
 
 ## Current scope
-This is a larger playable campaign prototype. Flight, driveable rover, advanced puzzles, AR book tracking, multiplayer and cinematic character/NPC asset production remain planned; Mars rover and station props are visual only. The repository rename and hosted deployment require authenticated GitHub settings access.
+This is a larger playable campaign prototype. Flight, driveable rover, advanced puzzles, AR book tracking, multiplayer and cinematic character/NPC asset production remain planned; Mars rover and station props are visual only. The repository is named CosmicOdyssey. GitHub Pages is configured to use GitHub Actions; verify the deployment workflow and public URL after pushing.

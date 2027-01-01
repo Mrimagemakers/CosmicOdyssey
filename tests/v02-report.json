@@ -1,0 +1,48 @@
+{
+  "worlds": [
+    {
+      "world": 0,
+      "restored": 5
+    },
+    {
+      "world": 1,
+      "restored": 5
+    },
+    {
+      "world": 2,
+      "restored": 5
+    },
+    {
+      "world": 3,
+      "restored": 5
+    },
+    {
+      "world": 4,
+      "restored": 5
+    },
+    {
+      "world": 5,
+      "restored": 5
+    },
+    {
+      "world": 6,
+      "restored": 5
+    },
+    {
+      "world": 7,
+      "restored": 5
+    }
+  ],
+  "controllerChecks": [
+    "PlayStation Cross launches campaign from title",
+    "PlayStation R2 restores aimed crystal",
+    "Xbox controller hot-plug detected",
+    "Xbox Menu pauses",
+    "Xbox A resumes",
+    "Xbox left stick moves",
+    "Xbox RB focuses and A restores",
+    "All 8 campaign missions unlock and can be revisited"
+  ],
+  "errors": [],
+  "mobile": "390 × 844 responsive movement and Focus/Restore controls visible"
+}

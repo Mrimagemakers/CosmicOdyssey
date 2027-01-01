@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readPad, deviceFamily, radial, edges, BUTTONS} from '../src/gamepad.js';
+const mk=(id,index=0,mapping='standard')=>({id,index,mapping,connected:true,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))});
+const ps=mk('Sony DualSense Wireless Controller (054c)',1);
+const xb=mk('Xbox Wireless Controller (045e)',2);
+assert.equal(deviceFamily(ps.id),'PlayStation');assert.equal(deviceFamily(xb.id),'Xbox');
+assert.deepEqual(radial(.05,-.06,.18),[0,0]);assert.deepEqual(radial(1,0,.18),[1,0]);
+assert.equal(readPad([null,ps,xb],2).family,'Xbox');
+assert.equal(readPad([ps],2).family,'PlayStation');
+assert.equal(readPad([mk('Unknown',0,'')]),null);
+ps.axes=[.8,-.7,.5,-.2];ps.buttons[BUTTONS.restore]={value:.9,pressed:false};ps.buttons[BUTTONS.confirm]={value:1,pressed:true};
+let p=readPad([ps]);assert.ok(p.x>0&&p.z<0&&p.lookX>0&&p.lookY<0);assert.ok(p.buttons.confirm&&p.buttons.restore);
+let e=edges(p.buttons,{});assert.equal(e.confirm,true);assert.equal(edges(p.buttons,p.buttons).confirm,false);
+ps.connected=false;assert.equal(readPad([ps]),null);
+console.log('PASS: standard mapping, PS/Xbox family, stick deadzones, button mapping, hotplug selection and edge detection');

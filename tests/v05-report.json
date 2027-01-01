@@ -1,0 +1,245 @@
+{
+  "worlds": [
+    {
+      "world": 0,
+      "enemies": 2,
+      "hazards": 3,
+      "boss": false,
+      "crystals": [
+        [
+          -14,
+          -7
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          -30,
+          -24
+        ],
+        [
+          36,
+          -18
+        ],
+        [
+          4,
+          40
+        ]
+      ],
+      "pickups": 4
+    },
+    {
+      "world": 1,
+      "enemies": 3,
+      "hazards": 3,
+      "boss": false,
+      "crystals": [
+        [
+          11,
+          18
+        ],
+        [
+          -19,
+          -7
+        ],
+        [
+          29,
+          -24
+        ],
+        [
+          -33,
+          19
+        ],
+        [
+          0,
+          -43
+        ]
+      ],
+      "pickups": 4
+    },
+    {
+      "world": 2,
+      "enemies": 3,
+      "hazards": 4,
+      "boss": false,
+      "crystals": [
+        [
+          -18,
+          13
+        ],
+        [
+          16,
+          -12
+        ],
+        [
+          -33,
+          -23
+        ],
+        [
+          34,
+          25
+        ],
+        [
+          5,
+          -43
+        ]
+      ],
+      "pickups": 4
+    },
+    {
+      "world": 3,
+      "enemies": 3,
+      "hazards": 4,
+      "boss": false,
+      "crystals": [
+        [
+          14,
+          -10
+        ],
+        [
+          -17,
+          18
+        ],
+        [
+          34,
+          -25
+        ],
+        [
+          -36,
+          -16
+        ],
+        [
+          0,
+          42
+        ]
+      ],
+      "pickups": 4
+    },
+    {
+      "world": 4,
+      "enemies": 3,
+      "hazards": 4,
+      "boss": false,
+      "crystals": [
+        [
+          -15,
+          13
+        ],
+        [
+          18,
+          -13
+        ],
+        [
+          -35,
+          2
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          8,
+          -43
+        ]
+      ],
+      "pickups": 4
+    },
+    {
+      "world": 5,
+      "enemies": 4,
+      "hazards": 5,
+      "boss": false,
+      "crystals": [
+        [
+          19,
+          7
+        ],
+        [
+          -15,
+          -15
+        ],
+        [
+          33,
+          -27
+        ],
+        [
+          -33,
+          22
+        ],
+        [
+          -4,
+          43
+        ]
+      ],
+      "pickups": 4
+    },
+    {
+      "world": 6,
+      "enemies": 4,
+      "hazards": 5,
+      "boss": false,
+      "crystals": [
+        [
+          -15,
+          -11
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          -32,
+          25
+        ],
+        [
+          33,
+          -24
+        ],
+        [
+          3,
+          -43
+        ]
+      ],
+      "pickups": 4
+    },
+    {
+      "world": 7,
+      "enemies": 4,
+      "hazards": 5,
+      "boss": true,
+      "crystals": [
+        [
+          13,
+          16
+        ],
+        [
+          -17,
+          -13
+        ],
+        [
+          32,
+          19
+        ],
+        [
+          -30,
+          -26
+        ],
+        [
+          0,
+          45
+        ]
+      ],
+      "pickups": 4
+    }
+  ],
+  "checks": [
+    "PlayStation launches, actual collision cover, enemies and hazards present; final fragment locked; atlas loaded",
+    "PlayStation focus + trigger damages sentinel",
+    "Xbox hotplug, pause, resume",
+    "Skill menu, rank gating and navigation HUD available",
+    "Mobile Pulse, Focus, minimap and skills visible",
+    "Legacy checkpoint awards XP and upgrade persists"
+  ],
+  "errors": []
+}

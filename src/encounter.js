@@ -1,3 +1,4 @@
+import {readPowers} from './progression.js';
 // Campaign rules shared by desktop, mobile and XR. Units: metres and seconds.
 export const missions=[
  {enemy:'Lunar security drone',hazard:'Electrical discharge',color:0xffb34e,count:2,hp:2,rate:4.6,speed:1.1,damage:12,period:5.4,relay:'Power up the outpost relay'},
@@ -11,7 +12,7 @@ export const missions=[
 ];
 export function makeEncounter(index,found=[],saved={}){
  const p=missions[index], legacy=found.length===5;
- return {index,shield:100,defeated:legacy?Array.from({length:p.count},(_,i)=>i):[...new Set((saved.defeated||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<p.count))],relay:legacy||!!saved.relay,score:Math.max(0,Number(saved.score)||0),restarts:Math.max(0,Number(saved.restarts)||0)};
+ return {index,shield:100,...readPowers(saved),defeated:legacy?Array.from({length:p.count},(_,i)=>i):[...new Set((saved.defeated||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<p.count))],relay:legacy||!!saved.relay,score:Math.max(0,Number(saved.score)||0),restarts:Math.max(0,Number(saved.restarts)||0)};
 }
 export function guardsCleared(e){return e.defeated.length>=missions[e.index].count}
 export function fragmentLock(e,id){if(id<2)return '';if(!guardsCleared(e))return 'Disable the sentinels first';if(id===4&&!e.relay)return 'Activate the mission relay first';return ''}
@@ -20,5 +21,5 @@ export function activateRelay(e){if(e.relay||!guardsCleared(e))return false;e.re
 export function restoreFragment(e){e.shield=Math.min(100,e.shield+18);e.score+=150}
 export function takeDamage(e,n){e.shield=Math.max(0,e.shield-Math.max(0,n));return e.shield===0}
 export function recover(e){e.shield=100;e.restarts++;e.score=Math.max(0,e.score-100)}
-export function snapshot(e){return {defeated:[...e.defeated],relay:e.relay,score:e.score,restarts:e.restarts}}
+export function snapshot(e){return {defeated:[...e.defeated],relay:e.relay,score:e.score,restarts:e.restarts,collected:[...e.collected],effects:{...e.effects}}}
 export function hazardPhase(t,period,offset=0){const p=((t+offset)%period+period)%period;return p<period*.56?'off':p<period*.8?'warning':'active'}

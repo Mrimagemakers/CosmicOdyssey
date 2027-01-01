@@ -1,5 +1,5 @@
 # Cosmic Odyssey: Beyond the Spectrum
-PenGame Publishing · WebXR campaign prototype v0.3.0
+PenGame Publishing · WebXR campaign prototype v0.5.0
 
 Astronaut Carl Reed and the Cosmic Colorists search for the missing Celestial Palette in an eight-world adventure inspired by Cosmic Coloring: A Space Coloring Odyssey.
 
@@ -58,3 +58,12 @@ Three original, silent motion-art MP4 sequences: opening story (14 seconds), des
 - Encounter progress is saved with existing local campaign state; a checkpoint restores the suit, preserves disabled guards and recovered fragments, and deducts 100 points.
 - Eight original image-generated surface samples are packed in a 560 KiB WebP atlas, cropped locally at runtime and applied to world terrain, rocks and mountain props with bump and PBR material response. These are generated art textures (not real photogrammetry scans or 2K/4K source maps); models are still original procedural game meshes. No fresh paid Meshy generation.
 - Run `npm run test:encounter` for guard/relay completion rules, shield/restore/checkpoint, mission profile and legacy-save tests; browser campaign test covers launch, simulated controller combat, and all eight world encounter configurations. Physical headset testing remains outstanding.
+
+## v0.5 — Expedition progression
+
+- Five crystals in distinct sectors of each of eight worlds (40 total), with collision-aware placement, vertical beacons, a north-up minimap, distance/bearing guidance and close-range restoration. Guard and relay requirements remain.
+- Four collectible power-ups per world: Shield Cell (+45 shield, collected only when damaged), Pulse Overcharge (2× damage, 20 seconds), Prism Barrier (65% damage reduction, 20 seconds), and Time Prism (slows enemies, projectiles and hazards, 18 seconds). Walk into a pickup to collect it. Effects pause with gameplay.
+- XP: 100 per fragment, 60 per sentinel, 80 per relay, 40 per pickup and 250 per completed mission. Every 500 XP earns a skill point. Achievements award XP once per world, even on replay.
+- Four permanent three-rank skills: Pulse Mastery, Adaptive Armor, Spectrum Scanner, and Suit Mobility (flat-screen movement only for VR comfort). Open the Skills menu with K, Xbox Y, PlayStation Triangle, or the Skills button on the game HUD, pause or title screen. Immersive VR players earn and use skills during play but must exit immersive mode to spend points.
+- Progression and mission pickups are stored in browser-local saves; there is no cloud sync. Existing checkpoints can earn XP for recorded achievements.
+- Run `npm run test:progression` for deterministic layout, safe placement, XP, skill, power-up and persistence checks.

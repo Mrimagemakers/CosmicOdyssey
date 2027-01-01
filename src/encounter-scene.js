@@ -6,7 +6,7 @@ const color=(c,metalness=.65,roughness=.34,emissive=0,emissiveIntensity=0)=>new 
 function mesh(parent,g,m,x=0,y=0,z=0,shadow=false){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=shadow;parent.add(o);return o}
 function box(parent,w,h,d,m,x=0,y=0,z=0,shadow=false){return mesh(parent,new THREE.BoxGeometry(w,h,d),m,x,y,z,shadow)}
 function ring(parent,r,t,m,y=0){const o=mesh(parent,new THREE.TorusGeometry(r,t,8,40),m,0,y,0);o.rotation.x=-Math.PI/2;return o}
-export function createEncounterScene({parent,height,index,state,quality,blockers,valid,player,onChange,onNotice,onDamage,onRecover}){
+export function createEncounterScene({parent,height,index,state,quality,blockers,valid,player,onChange,onNotice,onDamage,onRecover,modifyDamage=n=>n}){
  const p=missions[index],root=new THREE.Group();parent.add(root);const enemies=[],hazards=[],covers=[],bolts=[];let time=0,immune=1.8,hitFlash=0;
  const shell=color(0x637885,.82,.31),dark=color(0x152330,.77,.36),trim=color(0xb4b9b0,.7,.34),glow=color(p.color,.35,.24,p.color,2.4),cyan=color(0x3bc7d3,.4,.25,0x3bc7d3,2.3),danger=color(0xff5934,.3,.32,0xff5934,1.9);
  const sharedAnchor=new THREE.SphereGeometry(1,12,8),invisible=new THREE.MeshBasicMaterial({visible:false});
@@ -80,9 +80,9 @@ export function createEncounterScene({parent,height,index,state,quality,blockers
   const b=bolts.find(b=>b.life<=0);if(!b)return;
   b.mesh.position.copy(e.g.position);b.mesh.visible=true;D.set(player.x,player.y+1.05,player.z).sub(b.mesh.position).normalize();b.v.copy(D).multiplyScalar(e.boss?9:7.5);b.life=4;b.damage=p.damage+(e.boss?5:0);
  }
- function damage(n,label){if(immune>0)return;immune=.85;hitFlash=.3;const down=takeDamage(state,n);if(down){recover(state);player.set(0,height(0,3),3);immune=4;for(const b of bolts){b.life=0;b.mesh.visible=false}onRecover();onNotice('Checkpoint restored · shield recharged')}else{onDamage();onNotice(label+' · shield −'+n)}onChange()}
- function hit(e){
-  if(!e?.alive)return; e.hp--;e.flash=.2;e.barFill.scale.x=e.hp/e.max;e.barFill.position.x=-(1-e.hp/e.max)*.515;
+ function damage(n,label){if(immune>0)return;n=modifyDamage(n);if(n<=0)return;immune=.85;hitFlash=.3;const down=takeDamage(state,n);if(down){recover(state);player.set(0,height(0,3),3);immune=4;for(const b of bolts){b.life=0;b.mesh.visible=false}onRecover();onNotice('Checkpoint restored · shield recharged')}else{onDamage();onNotice(label+' · shield −'+n)}onChange()}
+ function hit(e,amount=1){
+  if(!e?.alive)return; e.hp=Math.max(0,e.hp-amount);e.flash=.2;e.barFill.scale.x=e.hp/e.max;e.barFill.position.x=-(1-e.hp/e.max)*.515;
   if(e.hp<=0){e.alive=false;e.g.visible=false;disableSentinel(state,e.id);updateRelay();onNotice(e.boss?'Void Warden disabled':p.enemy+' disabled');onChange()}
   else onNotice(e.name+' · '+e.hp+' hits remaining');
  }
@@ -108,7 +108,7 @@ export function createEncounterScene({parent,height,index,state,quality,blockers
  }
  const anchorList=()=>[...enemies.filter(e=>e.alive).map(e=>e.aim),...(!state.relay?[relayAim]:[])];
  const candidates=()=>[...enemies.filter(e=>e.alive).map(e=>({obj:e.aim,name:e.name,type:'enemy',hp:e.hp})),...(guardsCleared(state)&&!state.relay?[{obj:relayAim,name:p.relay,type:'relay'}]:[])];
- const status=()=>({enemies:enemies.map(e=>({id:e.id,hp:e.hp,max:e.max,alive:e.alive,x:e.g.position.x,z:e.g.position.z,boss:e.boss})),hazards:hazards.map(h=>({x:h.x,z:h.z,r:h.r,phase:h.phase})),covers:coverData.length,relay:state.relay,shots:bolts.filter(b=>b.life>0).length});
+ const status=()=>({enemies:enemies.map(e=>({id:e.id,hp:e.hp,max:e.max,alive:e.alive,x:e.g.position.x,z:e.g.position.z,boss:e.boss})),hazards:hazards.map(h=>({x:h.x,z:h.z,r:h.r,phase:h.phase})),covers:coverData.length,relay:state.relay,relayPosition:{x:rx,z:rz},shots:bolts.filter(b=>b.life>0).length});
  function applyIndustrial(t){shell.map=t;shell.bumpMap=t;shell.bumpScale=.025;shell.color.set(0xb4c1c6);shell.needsUpdate=true;dark.bumpMap=t;dark.bumpScale=.02;dark.needsUpdate=true;trim.bumpMap=t;trim.bumpScale=.018;trim.needsUpdate=true}
  return {tick,hit,activate,anchors:anchorList,candidates,covers,relay,status,root,applyIndustrial};
 }

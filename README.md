@@ -1,5 +1,5 @@
 # Cosmic Odyssey: Beyond the Spectrum
-PenGame Publishing · WebXR campaign prototype v0.7.0
+PenGame Publishing · WebXR campaign prototype v0.8.0
 
 Astronaut Carl Reed and the Cosmic Colorists search for the missing Celestial Palette in an eight-world adventure inspired by Cosmic Coloring: A Space Coloring Odyssey.
 
@@ -81,3 +81,10 @@ Three original, silent motion-art MP4 sequences: opening story (14 seconds), des
 - Keyboard: Space jump/boost, Shift sprint, C toggle crouch, V directional dash. Xbox A jump/boost, B dash, L3 or LB sprint, R3 crouch, RT fire, Menu pause; PlayStation Cross jump/boost, Circle dash, L3 or L1 sprint, R3 crouch, R2 fire, Options pause. Confirm/back continue to operate normally in menus. Mobile: direction pad + Jump/Boost, Dash, Crouch and hold Run.
 - XR: teleport and smooth movement, snap or smooth turning, adjustable smooth movement speed. Optional small single jump via right primary face button (A on Quest) when smooth movement and XR Jump are enabled. Double boost, fast dash and crouch camera shifts remain flat-screen only; physical crouching in XR is still natural headset tracking. Physical XR controller and comfort testing outstanding.
 - `npm run test:movement` covers jump, boost, landing, sprint, crouch, dash, collision and traversal. Movement is reset at respawn and mission transitions; existing campaign saves and upgrades remain.
+
+## v0.8 — User-provided environment assets
+- **Stylized Planets** (source attribution in Blender file: Deepak Kushwaha): three original surface shells, baked from their Blender procedural shaders to 1024×512 JPEG color maps and reduced to 11,058 triangles total. Converted GLB is 552 KiB; one variant is displayed in each world with a new atmospheric limb. Original source lights, text, cloud and atmosphere shells are not exported.
+- **Ancient Waterfall**: converted seven original terrain, ruin and water meshes to 24,906 triangles (1.52 MiB GLB); replaced unavailable image-dependent materials with new color/rock/flow materials. Omitted dense trees with missing texture cards and oversized helper meshes. Added an animated water treatment and mist in Verdantia as a non-walkable landmark beyond the combat boundary.
+- The original uploaded FBX, ZIP and BLEND files remain untouched and are not included in the repo. User confirmed commercial use/public distribution permission for game integration. The two optimized derivatives are used only within the game. Exact marketplace listing/license identifiers were not supplied.
+- Four Blender 5.0 sources (Mars Surface, Gothic City, Desert Sunset, Overcast Sea Coast) remain pending compatible GLB exports; Blender 4.3.2 cannot open their file format.
+- Models load asynchronously, have procedural fallbacks, and never modify collision or campaign progress. `npm run test:assets` validates GLB structure and triangle/byte budgets. `npm run test:asset-browser` checks all eight locations in a running build.

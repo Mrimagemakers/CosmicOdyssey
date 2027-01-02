@@ -25,6 +25,7 @@ jobs:
       - run: npm run test:progression
       - run: npm run test:arsenal
       - run: npm run test:movement
+      - run: npm run test:assets
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
